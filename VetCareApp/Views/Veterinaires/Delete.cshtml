@@ -1,0 +1,17 @@
+﻿@model Veterinaire
+@{
+    ViewData["Title"] = "Supprimer vétérinaire";
+}
+
+<h2>Supprimer ce vétérinaire ?</h2>
+@if (ViewBag.Erreur != null)
+{
+    <div class="alert alert-danger">@ViewBag.Erreur</div>
+}
+<p><strong>Dr @Model.NomComplet</strong> — @Model.Specialite (@Model.Email)</p>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button class="btn btn-danger">Supprimer</button>
+    <a class="btn btn-link" asp-action="Index">Annuler</a>
+</form>

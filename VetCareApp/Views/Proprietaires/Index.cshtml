@@ -1,0 +1,37 @@
+﻿@model IEnumerable<Proprietaire>
+@{
+    ViewData["Title"] = "Propriétaires";
+}
+
+<div class="d-flex justify-content-between mb-3">
+    <h2>Propriétaires</h2>
+    <a class="btn btn-primary" asp-action="Create">Nouveau propriétaire</a>
+</div>
+
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>Nom complet</th>
+            <th>Téléphone</th>
+            <th>Email</th>
+            <th>Animaux</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.NomComplet</td>
+                <td>@p.Telephone</td>
+                <td>@p.Email</td>
+                <td>@p.Animaux.Count</td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-outline-info" asp-action="Details" asp-route-id="@p.Id">Détails</a>
+                    <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@p.Id">Modifier</a>
+                    <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@p.Id">Supprimer</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

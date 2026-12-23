@@ -1,0 +1,38 @@
+﻿@model Consultation
+@{
+    ViewData["Title"] = "Planifier une consultation";
+}
+
+<h2>Planifier une consultation</h2>
+
+<form asp-action="Create">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label asp-for="AnimalId" class="form-label"></label>
+            <select asp-for="AnimalId" asp-items="(SelectList)ViewBag.Animaux" class="form-select"></select>
+            <span asp-validation-for="AnimalId" class="text-danger"></span>
+        </div>
+        <div class="col-md-4 mb-3">
+            <label asp-for="VeterinaireId" class="form-label"></label>
+            <select asp-for="VeterinaireId" asp-items="(SelectList)ViewBag.Veterinaires" class="form-select"></select>
+            <span asp-validation-for="VeterinaireId" class="text-danger"></span>
+        </div>
+        <div class="col-md-4 mb-3">
+            <label asp-for="DateHeure" class="form-label"></label>
+            <input asp-for="DateHeure" class="form-control" type="datetime-local" />
+            <span asp-validation-for="DateHeure" class="text-danger"></span>
+        </div>
+        <div class="col-12 mb-3">
+            <label asp-for="Motif" class="form-label"></label>
+            <input asp-for="Motif" class="form-control" />
+            <span asp-validation-for="Motif" class="text-danger"></span>
+        </div>
+    </div>
+    <button class="btn btn-primary">Planifier</button>
+    <a class="btn btn-link" asp-action="Index">Retour</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

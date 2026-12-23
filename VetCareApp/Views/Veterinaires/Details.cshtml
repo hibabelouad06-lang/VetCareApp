@@ -1,0 +1,28 @@
+﻿@model Veterinaire
+@{
+    ViewData["Title"] = Model.NomComplet;
+    var agenda = (List<Consultation>)ViewBag.Agenda;
+}
+
+<h2>Dr @Model.NomComplet</h2>
+<p class="text-muted">Matricule @Model.Matricule — @Model.Specialite — @Model.Telephone — @Model.Email</p>
+
+<h4>Agenda des consultations à venir</h4>
+<table class="table table-striped">
+    <thead><tr><th>Date et heure</th><th>Animal</th><th>Motif</th></tr></thead>
+    <tbody>
+        @foreach (var c in agenda)
+        {
+            <tr>
+                <td>@c.DateHeure.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@c.Animal?.Nom</td>
+                <td>@c.Motif</td>
+            </tr>
+        }
+        @if (!agenda.Any())
+        {
+            <tr><td colspan="3" class="text-muted">Aucune consultation à venir.</td></tr>
+        }
+    </tbody>
+</table>
+<a asp-action="Index">Retour à la liste</a>

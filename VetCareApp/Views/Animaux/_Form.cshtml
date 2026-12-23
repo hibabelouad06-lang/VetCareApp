@@ -1,0 +1,40 @@
+﻿@model Animal
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="Nom" class="form-label"></label>
+        <input asp-for="Nom" class="form-control" />
+        <span asp-validation-for="Nom" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="ProprietaireId" class="form-label"></label>
+        <select asp-for="ProprietaireId" asp-items="(SelectList)ViewBag.Proprietaires" class="form-select"></select>
+        <span asp-validation-for="ProprietaireId" class="text-danger"></span>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label asp-for="Espece" class="form-label"></label>
+        <input asp-for="Espece" class="form-control" />
+        <span asp-validation-for="Espece" class="text-danger"></span>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label asp-for="Race" class="form-label"></label>
+        <input asp-for="Race" class="form-control" />
+        <span asp-validation-for="Race" class="text-danger"></span>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label asp-for="DateNaissance" class="form-label"></label>
+        <input asp-for="DateNaissance" class="form-control" type="date" />
+        <span asp-validation-for="DateNaissance" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="Poids" class="form-label"></label>
+        <input asp-for="Poids" class="form-control" />
+        <span asp-validation-for="Poids" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="NumeroPuce" class="form-label"></label>
+        <input asp-for="NumeroPuce" class="form-control" />
+        <span asp-validation-for="NumeroPuce" class="text-danger"></span>
+    </div>
+</div>

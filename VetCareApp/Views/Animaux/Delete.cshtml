@@ -1,0 +1,17 @@
+﻿[HttpPost, ActionName("Delete"), ValidateAntiForgeryToken]
+public async Task<IActionResult>
+DeleteConfirmed(int id)
+{
+var a = await _ctx.Animaux.Include(x => x.Proprietaire).FirstOrDefaultAsync(x => x.Id == id);
+if (a == null) return RedirectToAction(nameof(Index));
+
+if (await _ctx.Consultations.AnyAsync(c => c.AnimalId == id))
+{
+ViewBag.Erreur = "Suppression impossible : cet animal a un historique médical.";
+return View(a);
+}
+
+_ctx.Remove(a);
+await _ctx.SaveChangesAsync();
+return RedirectToAction(nameof(Index));
+}

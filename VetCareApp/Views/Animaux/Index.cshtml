@@ -1,0 +1,44 @@
+﻿@model IEnumerable<Animal>
+@{
+    ViewData["Title"] = "Animaux";
+}
+
+<div class="d-flex justify-content-between mb-3">
+    <h2>Animaux</h2>
+    <a class="btn btn-primary" asp-action="Create">Nouvel animal</a>
+</div>
+
+<form method="get" asp-action="Index" class="row g-2 mb-3">
+    <div class="col-md-5">
+        <input type="text" name="recherche" value="@ViewBag.Recherche" class="form-control" placeholder="Nom de l'animal" />
+    </div>
+    <div class="col-md-4">
+        <select name="espece" asp-items="(SelectList)ViewBag.Especes" class="form-select">
+            <option value="">Toutes les espèces</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <button class="btn btn-outline-primary">Rechercher</button>
+    </div>
+</form>
+
+<table class="table table-hover">
+    <thead><tr><th>Nom</th><th>Espèce</th><th>Race</th><th>Âge</th><th>Propriétaire</th><th></th></tr></thead>
+    <tbody>
+        @foreach (var a in Model)
+        {
+            <tr>
+                <td>@a.Nom</td>
+                <td>@a.Espece</td>
+                <td>@a.Race</td>
+                <td>@a.AgeFormate</td>
+                <td>@a.Proprietaire?.NomComplet</td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-outline-info" asp-action="Details" asp-route-id="@a.Id">Fiche</a>
+                    <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@a.Id">Modifier</a>
+                    <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@a.Id">Supprimer</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

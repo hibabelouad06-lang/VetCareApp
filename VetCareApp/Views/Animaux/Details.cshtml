@@ -1,0 +1,69 @@
+﻿@model Animal
+@{
+    ViewData["Title"] = Model.Nom;
+}
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header">Informations générales</div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Nom</dt>
+                    <dd class="col-sm-8">@Model.Nom</dd>
+                    <dt class="col-sm-4">Espèce / race</dt>
+                    <dd class="col-sm-8">@Model.Espece @(Model.Race != null ? "· " + Model.Race : "")</dd>
+                    <dt class="col-sm-4">Naissance</dt>
+                    <dd class="col-sm-8">@Model.DateNaissance.ToString("dd/MM/yyyy") (@Model.AgeFormate)</dd>
+                    <dt class="col-sm-4">Poids</dt>
+                    <dd class="col-sm-8">@Model.Poids kg</dd>
+                    <dt class="col-sm-4">N° de puce</dt>
+                    <dd class="col-sm-8">@(Model.NumeroPuce ?? "—")</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header">Propriétaire</div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Nom</dt>
+                    <dd class="col-sm-8"><a asp-controller="Proprietaires" asp-action="Details" asp-route-id="@Model.ProprietaireId">@Model.Proprietaire?.NomComplet</a></dd>
+                    <dt class="col-sm-4">Téléphone</dt>
+                    <dd class="col-sm-8">@Model.Proprietaire?.Telephone</dd>
+                    <dt class="col-sm-4">Email</dt>
+                    <dd class="col-sm-8">@Model.Proprietaire?.Email</dd>
+                    <dt class="col-sm-4">Adresse</dt>
+                    <dd class="col-sm-8">@Model.Proprietaire?.Adresse</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4>Historique médical</h4>
+<table class="table table-striped">
+    <thead>
+        <tr><th>Date</th><th>Vétérinaire</th><th>Motif</th><th>Diagnostic</th><th>Traitement</th><th>Montant</th><th>Statut</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model.Consultations.OrderBy(c => c.DateHeure))
+        {
+            <tr>
+                <td>@c.DateHeure.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@c.Veterinaire?.NomComplet</td>
+                <td>@c.Motif</td>
+                <td>@c.Diagnostic</td>
+                <td>@c.Traitement</td>
+                <td>@(c.MontantTotal?.ToString("N2"))</td>
+                <td><partial name="_StatutBadge" model="c.Statut" /></td>
+            </tr>
+        }
+        @if (!Model.Consultations.Any())
+        {
+            <tr><td colspan="7" class="text-muted">Aucune consultation.</td></tr>
+        }
+    </tbody>
+</table>
+<a asp-action="Index">Retour à la liste</a>

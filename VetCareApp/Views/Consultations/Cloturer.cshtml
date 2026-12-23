@@ -1,0 +1,42 @@
+﻿@model Consultation
+@{
+    ViewData["Title"] = "Clôturer la consultation";
+}
+
+<h2>Clôture de la consultation</h2>
+
+<div class="card mb-4">
+    <div class="card-header">Résumé du rendez-vous</div>
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Animal</dt>
+            <dd class="col-sm-9">@Model.Animal?.Nom (@Model.Animal?.Espece)</dd>
+            <dt class="col-sm-3">Vétérinaire</dt>
+            <dd class="col-sm-9">@Model.Veterinaire?.NomComplet</dd>
+            <dt class="col-sm-3">Date et heure</dt>
+            <dd class="col-sm-9">@Model.DateHeure.ToString("dd/MM/yyyy HH:mm")</dd>
+            <dt class="col-sm-3">Motif</dt>
+            <dd class="col-sm-9">@Model.Motif</dd>
+        </dl>
+    </div>
+</div>
+
+<form asp-action="Cloturer" asp-route-id="@Model.Id" method="post">
+    <div class="mb-3">
+        <label asp-for="Diagnostic" class="form-label"></label>
+        <textarea asp-for="Diagnostic" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Diagnostic" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Traitement" class="form-label"></label>
+        <textarea asp-for="Traitement" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Traitement" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="MontantTotal" class="form-label"></label>
+        <input asp-for="MontantTotal" type="number" step="0.01" min="0" class="form-control" />
+        <span asp-validation-for="MontantTotal" class="text-danger"></span>
+    </div>
+    <button class="btn btn-success">Clôturer la consultation</button>
+    <a class="btn btn-link" asp-action="Index">Retour</a>
+</form>

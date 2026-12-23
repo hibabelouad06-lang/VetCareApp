@@ -1,0 +1,41 @@
+﻿@model IEnumerable<Consultation>
+@{
+    ViewData["Title"] = "Consultations";
+}
+
+<div class="d-flex justify-content-between mb-3">
+    <h2>Consultations</h2>
+    <a class="btn btn-primary" asp-action="Create">Planifier une consultation</a>
+</div>
+
+<table class="table table-hover align-middle">
+    <thead>
+        <tr><th>Date et heure</th><th>Animal</th><th>Vétérinaire</th><th>Motif</th><th>Montant</th><th>Statut</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.DateHeure.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@c.Animal?.Nom</td>
+                <td>@c.Veterinaire?.NomComplet</td>
+                <td>@c.Motif</td>
+                <td>@(c.MontantTotal?.ToString("N2"))</td>
+                <td><partial name="_StatutBadge" model="c.Statut" /></td>
+                <td>
+                    @if (c.Statut == StatutConsultation.Planifiee)
+                    {
+                        <a class="btn btn-sm btn-success" asp-action="Cloturer" asp-route-id="@c.Id">Clôturer</a>
+                        <form asp-action="Annuler" asp-route-id="@c.Id" method="post" class="d-inline">
+                            <button class="btn btn-sm btn-outline-danger">Annuler</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <span class="text-muted">Verrouillée</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,19 @@
+﻿@model Proprietaire
+@{
+    ViewData["Title"] = "Supprimer propriétaire";
+}
+
+<h2>Supprimer ce propriétaire ?</h2>
+
+@if (ViewBag.Erreur != null)
+{
+    <div class="alert alert-danger">@ViewBag.Erreur</div>
+}
+
+<p><strong>@Model.NomComplet</strong> — @Model.Email (@Model.Animaux.Count animal(aux))</p>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button class="btn btn-danger">Supprimer</button>
+    <a class="btn btn-link" asp-action="Index">Annuler</a>
+</form>

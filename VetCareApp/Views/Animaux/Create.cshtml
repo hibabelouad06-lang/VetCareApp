@@ -1,0 +1,16 @@
+﻿@model Animal
+@{
+    ViewData["Title"] = "Nouvel animal";
+}
+
+<h2>Nouvel animal</h2>
+
+<form asp-action="Create">
+    <partial name="_Form" model="Model" view-data="ViewData" />
+    <button class="btn btn-primary">Enregistrer</button>
+    <a class="btn btn-link" asp-action="Index">Retour</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

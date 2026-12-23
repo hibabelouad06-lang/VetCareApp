@@ -1,0 +1,10 @@
+﻿@model StatutConsultation
+@{
+    var (css, txt) = Model switch
+    {
+        StatutConsultation.Planifiee => ("bg-primary", "Planifiée"),
+        StatutConsultation.Terminee => ("bg-success", "Terminée"),
+        _ => ("bg-secondary", "Annulée")
+    };
+}
+<span class="badge @css">@txt</span>

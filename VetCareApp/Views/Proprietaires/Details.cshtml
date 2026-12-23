@@ -1,0 +1,41 @@
+﻿@model Proprietaire
+@{
+    ViewData["Title"] = Model.NomComplet;
+}
+
+<h2>@Model.NomComplet</h2>
+<dl class="row">
+    <dt class="col-sm-3">Téléphone</dt>
+    <dd class="col-sm-9">@Model.Telephone</dd>
+    <dt class="col-sm-3">Email</dt>
+    <dd class="col-sm-9">@Model.Email</dd>
+    <dt class="col-sm-3">Adresse</dt>
+    <dd class="col-sm-9">@Model.Adresse</dd>
+    <dt class="col-sm-3">Inscrit le</dt>
+    <dd class="col-sm-9">@Model.DateInscription.ToString("dd/MM/yyyy")</dd>
+    <dt class="col-sm-3">Total cumulé réglé</dt>
+    <dd class="col-sm-9"><strong>@(((decimal)ViewBag.TotalRegle).ToString("N2")) MAD</strong></dd>
+</dl>
+
+<h4>Animaux du client</h4>
+<table class="table">
+    <thead><tr><th>Nom</th><th>Espèce</th><th>Race</th><th>Âge</th><th>Poids</th><th></th></tr></thead>
+    <tbody>
+        @foreach (var a in Model.Animaux)
+        {
+            <tr>
+                <td>@a.Nom</td>
+                <td>@a.Espece</td>
+                <td>@a.Race</td>
+                <td>@a.AgeFormate</td>
+                <td>@a.Poids kg</td>
+                <td><a asp-controller="Animaux" asp-action="Details" asp-route-id="@a.Id">Fiche</a></td>
+            </tr>
+        }
+        @if (!Model.Animaux.Any())
+        {
+            <tr><td colspan="6" class="text-muted">Aucun animal.</td></tr>
+        }
+    </tbody>
+</table>
+<a asp-action="Index">Retour à la liste</a>

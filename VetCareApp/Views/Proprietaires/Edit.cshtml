@@ -1,0 +1,17 @@
+﻿@model Proprietaire
+@{
+    ViewData["Title"] = "Modifier propriétaire";
+}
+
+<h2>Modifier le propriétaire</h2>
+
+<form asp-action="Edit">
+    <input type="hidden" asp-for="Id" />
+    <partial name="_Form" model="Model" />
+    <button class="btn btn-primary">Enregistrer</button>
+    <a class="btn btn-link" asp-action="Index">Retour</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

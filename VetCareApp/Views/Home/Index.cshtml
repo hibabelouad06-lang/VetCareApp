@@ -1,0 +1,73 @@
+﻿@model IEnumerable<VetCareApp.Models.Consultation>
+
+@{
+    ViewData["Title"] = "Tableau de bord";
+}
+
+<h2 class="mb-4">Tableau de bord</h2>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card text-bg-primary h-100">
+            <div class="card-body">
+                <h6>Propriétaires</h6>
+                <div class="display-6">@(ViewBag.NbProprietaires ?? 0)</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-bg-info h-100">
+            <div class="card-body">
+                <h6>Vétérinaires</h6>
+                <div class="display-6">@(ViewBag.NbVeterinaires ?? 0)</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-bg-warning h-100">
+            <div class="card-body">
+                <h6>Animaux</h6>
+                <div class="display-6">@(ViewBag.NbAnimaux ?? 0)</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-bg-success h-100">
+            <div class="card-body">
+                <h6>Chiffre d'affaires du mois</h6>
+                <div class="display-6">@(((decimal?)ViewBag.ChiffreAffairesMois ?? 0m).ToString("N2")) MAD</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4>Consultations du jour</h4>
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Heure</th>
+            <th>Animal</th>
+            <th>Vétérinaire</th>
+            <th>Motif</th>
+            <th>Statut</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.DateHeure.ToString("HH:mm")</td>
+                <td>@c.Animal?.Nom</td>
+                <td>@c.Veterinaire?.NomComplet</td>
+                <td>@c.Motif</td>
+                <td><partial name="_StatutBadge" model="c.Statut" /></td>
+            </tr>
+        }
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="5" class="text-center text-muted">Aucune consultation aujourd'hui.</td>
+            </tr>
+        }
+    </tbody>
+</table>
